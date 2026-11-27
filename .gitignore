@@ -1,0 +1,25 @@
+# OS / cache
+.DS_Store
+__pycache__/
+*.pyc
+
+# 비밀 값 (스킬은 키체인/환경변수를 쓰지만 혹시 모를 실수 방지)
+.env
+.env.*
+*.pem
+*.key
+
+# claude.ai 계정 동기화 스킬 (자동으로 다시 받아짐)
+synced/
+
+# 삭제한 스킬
+.trash/
+
+# npx skills 로 설치한 오픈소스 스킬 (~/.agents/skills 로의 심볼릭 링크) → README의 명령으로 재설치
+canvas-design
+find-skills
+frontend-design
+security-audit
+
+# 개인 설정 값 (경로·이메일·노션 id 등) — config.example.env 만 커밋
+config.local.env
