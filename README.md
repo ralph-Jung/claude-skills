@@ -23,11 +23,31 @@ Claude Code 개인 스킬 백업 (`~/.claude/skills`).
 | `spring-java-reviewer` | Spring Boot + Java 관례 리뷰, `code-reviewer` 다음에 실행 |
 | `note-writer` | `/note` 스킬이 넘긴 브리프로 복습 노트 초안 작성 (백그라운드) |
 
+## 페르소나 메뉴 (SessionStart 훅)
+세션 시작 시 "어떤 개발자로 답할까요?" 메뉴를 띄우고, 고른 페르소나 지침을 세션 내내 적용한다.
+
+| 파일 | 역할 |
+|---|---|
+| `hooks/persona-menu.sh` | `personas.md` 의 `## 제목` 으로 번호 메뉴 생성 + 페르소나 전문을 컨텍스트로 주입 (`jq` 필요) |
+| `personas.md` | 페르소나 목록. `## 이름` 아래 본문이 채택 시 적용되는 지침 |
+
+`~/.claude/hooks`, `~/.claude/personas.md` 는 이 레포를 가리키는 심볼릭 링크다.
+`~/.claude/settings.json` 의 `hooks` 에 아래를 등록한다:
+
+```json
+"SessionStart": [
+  { "hooks": [ { "type": "command", "command": "bash ~/.claude/hooks/persona-menu.sh" } ] }
+]
+```
+
 ## 새 Mac에서 복원
 ```bash
 git clone https://github.com/<github-id>/claude-skills ~/.claude/skills
 cd ~/.claude/skills && cp config.example.env config.local.env   # 개인 값 채우기
 ln -s skills/agents ~/.claude/agents                              # 에이전트 연결
+ln -s skills/hooks ~/.claude/hooks                                # 페르소나 훅 연결
+ln -s skills/personas.md ~/.claude/personas.md                    # 페르소나 목록 연결
+# 그다음 settings.json 에 SessionStart 훅 등록 (위 '페르소나 메뉴' 참고)
 
 # 오픈소스 스킬 재설치 (git 에는 포함하지 않음)
 npx skills add anthropics/skills --skill canvas-design -g -y
