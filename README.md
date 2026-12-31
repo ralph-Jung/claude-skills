@@ -14,10 +14,20 @@ Claude Code 개인 스킬 백업 (`~/.claude/skills`).
 | `note` | 세션 내용을 Obsidian 복습 노트로 정리 |
 | `vault-commit-skill` | Obsidian 볼트 커밋·푸시 |
 
+## 포함된 커스텀 에이전트 (`agents/`)
+`~/.claude/agents` 는 이 레포의 `agents/` 를 가리키는 심볼릭 링크다.
+
+| 에이전트 | 설명 |
+|---|---|
+| `code-reviewer` | 시니어 백엔드 관점 정확성·Clean Code·Clean Architecture 리뷰 (읽기 전용) |
+| `spring-java-reviewer` | Spring Boot + Java 관례 리뷰, `code-reviewer` 다음에 실행 |
+| `note-writer` | `/note` 스킬이 넘긴 브리프로 복습 노트 초안 작성 (백그라운드) |
+
 ## 새 Mac에서 복원
 ```bash
 git clone https://github.com/<github-id>/claude-skills ~/.claude/skills
 cd ~/.claude/skills && cp config.example.env config.local.env   # 개인 값 채우기
+ln -s skills/agents ~/.claude/agents                              # 에이전트 연결
 
 # 오픈소스 스킬 재설치 (git 에는 포함하지 않음)
 npx skills add anthropics/skills --skill canvas-design -g -y
